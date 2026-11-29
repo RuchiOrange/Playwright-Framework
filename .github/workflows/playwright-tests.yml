@@ -20,7 +20,7 @@ jobs:
       - name: Install Playwright Chromium
         run: mvn -q exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
       - name: Run UI tests
-        run: mvn clean test
+        run: mvn test -PFramework -Dbroswer=chromium
       - name: Upload reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
